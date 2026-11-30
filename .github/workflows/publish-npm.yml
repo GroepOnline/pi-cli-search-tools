@@ -8,6 +8,8 @@ on:
       - README.md
       - SKILL.md
       - scripts/**
+      - tests/verify-pack.cjs
+      - docs/images/cli-search-flow.png
       - .github/workflows/publish-npm.yml
   workflow_dispatch:
 
@@ -35,22 +37,7 @@ jobs:
       - name: Verify package contents
         run: |
           npm pack --dry-run --json > "$RUNNER_TEMP/pack.json"
-          node -e '
-            const fs = require("fs");
-            const packed = JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP + "/pack.json", "utf8"))[0];
-            const files = packed.files.map((f) => f.path);
-            const allowed = /^(?:SKILL\.md|README\.md|LICENSE|package\.json|scripts\/.+)$/;
-            if (!files.includes("SKILL.md")) {
-              console.error("SKILL.md missing from tarball");
-              process.exit(1);
-            }
-            const unexpected = files.filter((f) => !allowed.test(f));
-            if (unexpected.length) {
-              console.error("Unexpected files in tarball:\n" + unexpected.join("\n"));
-              process.exit(1);
-            }
-            console.log(files.length + " files, all within allowlist");
-          '
+          node tests/verify-pack.cjs "$RUNNER_TEMP/pack.json"
       - name: Read package identity
         id: package
         run: |
