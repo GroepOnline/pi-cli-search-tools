@@ -1,0 +1,18 @@
+.github/workflows/package-check.yml
+  h_1ef368c051bbc1 1-27
+.github/workflows/publish-npm.yml
+  h_1ef368c051bbc1 11-12,40
+tests/verify-pack.cjs
+  h_1ef368c051bbc1 1-10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "61f21ea55d62e77838085fbd5e8bfe806016942b",
+  "prompts": {},
+  "humans": {
+    "h_1ef368c051bbc1": {
+      "author": "chefgroep <chefadmin@chefgroep.online>"
+    }
+  }
+}
